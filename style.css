@@ -1,0 +1,174 @@
+
+:root {
+  --bg-color: #F3E7DA;         
+  --particle-color: #C98C8C;    
+  --ink: #4A3A3A;                
+  --ink-soft: #8A7268;           
+  --accent: #B98080;             
+  --transition-slow: 1.4s cubic-bezier(.4,0,.2,1);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg-color);
+  transition: background var(--transition-slow);
+  color: var(--ink);
+  font-family: 'EB Garamond', serif;
+}
+
+.page {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+
+.text-column {
+  flex: 0 0 45%;
+  max-width: 45%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6vh 6vw;
+}
+
+.text-inner {
+  max-width: 460px;
+  width: 100%;
+}
+
+.eyebrow {
+  font-family: 'EB Garamond', serif;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  margin: 0 0 1.4rem;
+  transition: color var(--transition-slow);
+}
+
+.ornament {
+  width: 100px;
+  color: var(--accent);
+  margin-bottom: 1.6rem;
+  transition: color var(--transition-slow);
+}
+.ornament svg { width: 100%; height: auto; display: block; }
+.ornament--small { width: 70px; margin: 1.8rem 0 2.2rem; opacity: 0.8; }
+
+.daily-figure {
+  margin: 0 0 1.8rem;
+  width: 100%;
+  max-width: 320px;
+}
+.daily-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 2px;
+  box-shadow: 0 18px 40px -22px rgba(60, 40, 40, 0.45);
+  filter: sepia(8%) saturate(105%);
+}
+
+.phrase {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.4vw, 2.15rem);
+  line-height: 1.35;
+  color: var(--ink);
+  margin: 0;
+  transition: color var(--transition-slow);
+}
+
+.countdown__label {
+  display: block;
+  font-family: 'UnifrakturCook', cursive;
+  font-size: 1.6rem;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+  transition: color var(--transition-slow);
+}
+
+.countdown__row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.countdown__unit {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  color: var(--ink);
+  display: flex;
+  align-items: baseline;
+  gap: 0.18rem;
+  font-variant-numeric: tabular-nums;
+  transition: color var(--transition-slow);
+}
+
+.countdown__unit small {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-transform: lowercase;
+}
+
+.countdown__sep {
+  font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.visual-column {
+  flex: 1;
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.05));
+}
+
+#particleCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+
+@media (max-width: 860px) {
+  html, body { overflow-y: auto; }
+  .page {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+  .text-column {
+    flex: none;
+    max-width: 100%;
+    width: 100%;
+    padding: 8vh 8vw 4vh;
+    order: 2;
+  }
+  .visual-column {
+    height: 42vh;
+    order: 1;
+  }
+  .daily-figure { max-width: 220px; }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.01ms !important; }
+}
